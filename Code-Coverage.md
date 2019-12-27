@@ -6,7 +6,7 @@ i)We can have Code Coverage - Class Level,Method Level and Line Level
 
 ii)Run Tests in Class Level ,Method Level using the Green Arrow present in left side
 
-iii)Debug option to test the failed test
+iii)Debug option to debug the failed testcase(unit test)
 
 
 **TroubleShooting:**
