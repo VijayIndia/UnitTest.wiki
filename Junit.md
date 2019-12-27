@@ -2,7 +2,7 @@ We cover the following scenarios
 
 i)Annotations
 
-ii)Assets
+ii)Asserts
 
 iii)TestSuites
 
@@ -11,3 +11,13 @@ iv)Exception
 v)Performance
 
 vi)Parameterized Test
+
+Assert:
+
+      assertEquals -Check Whether Condition -I/P & O/p matches (Data type can be int,String or any type),
+ 
+      assertTrue -Check Whether Condition is True,
+
+      assertFalse -Check Whether Condition is False 
+
+      
