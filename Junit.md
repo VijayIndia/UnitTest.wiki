@@ -12,12 +12,15 @@ v)Performance
 
 vi)Parameterized Test
 
-Assert:
+**Assert:**
 
-      assertEquals -Check Whether Condition -I/P & O/p matches (Data type can be int,String or any type),
+| Assert Condition | Usage |
+| ----------- | ---------- |  
+| assertEquals | Check Whether Condition -I/P & O/p matches (Data type can be int,String or any type)|
+| assertTrue   | Check Whether Condition is True|
+| assertFalse  | Check Whether Condition is False|
+
  
-      assertTrue -Check Whether Condition is True,
-
-      assertFalse -Check Whether Condition is False 
+      
 
       
