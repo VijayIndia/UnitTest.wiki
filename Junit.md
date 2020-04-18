@@ -1,11 +1,11 @@
-Uses of Unit Test:
-i)Increases Developer's Confidence
-ii)Write Cleaner, Reusable code
-iii)Lower Cost Of Mistakes
+Uses of Unit Test:<br>
+i)Increases Developer's Confidence<br>
+ii)Write Cleaner, Reusable code<br>
+iii)Lower Cost Of Mistakes<br>
 
-Junit5:
-i)It requires Java 8 or above
-ii)
+Junit5:<br>
+i)It requires Java 8 or above<br>
+ii)<br>
 
 We cover the following scenarios
 
