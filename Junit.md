@@ -3,9 +3,29 @@ i)Increases Developer's Confidence<br>
 ii)Write Cleaner, Reusable code<br>
 iii)Lower Cost Of Mistakes<br>
 
-Junit5:<br>
+**Junit5:**<br>
 i)It requires Java 8 or above<br>
-ii)<br>
+ii)It requires the following jars<br>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.5.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-runner</artifactId>
+            <version>1.5.2</version>
+            <scope>test</scope>
+        </dependency>
+
+
+
+|Conditions |Explanation         |
+|-----------|--------------------| 
+|assertTrue(booleanCondition)|Checks whether the returned condition is True|
+|assertFalse(boolanCondition)|Checks whether the returned condition is False|
+|assertThrows(Exception.class,Executable)|Checks whether the returned Executable is an Exception<br> **Ex:** <br>org.junit.jupiter.api.function.Executable executable=()-> BMICalculator.isDietRecommended(100,0.0);<br>assertThrows(ArithmeticException.class,executable);|
 
 We cover the following scenarios
 
