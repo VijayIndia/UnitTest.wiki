@@ -1,3 +1,12 @@
+Uses of Unit Test:
+i)Increases Developer's Confidence
+ii)Write Cleaner, Reusable code
+iii)Lower Cost Of Mistakes
+
+Junit5:
+i)It requires Java 8 or above
+ii)
+
 We cover the following scenarios
 
 i)Annotations
@@ -21,6 +30,7 @@ vi)Parameterized Test
 | assertFalse  | Check Whether Condition is False|
 
  
+Junit-5 :
       
 
       
