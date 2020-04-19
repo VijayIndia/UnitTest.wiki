@@ -1,4 +1,4 @@
-Uses of Unit Test:<br>
+**Uses of Unit Test:**<br>
 i)Increases Developer's Confidence<br>
 ii)Write Cleaner, Reusable code<br>
 iii)Lower Cost Of Mistakes<br>
@@ -26,8 +26,23 @@ ii)It requires the following jars<br>
 |assertTrue(booleanCondition)|Checks whether the returned condition is True|
 |assertFalse(boolanCondition)|Checks whether the returned condition is False|
 |assertThrows(Exception.class,Executable)|Checks whether the returned Executable is an Exception<br> **Ex:** <br>org.junit.jupiter.api.function.Executable executable=()-> BMICalculator.isDietRecommended(100,0.0);<br>assertThrows(ArithmeticException.class,executable);|
-|assertAll(assert_Condition_1,assert_Condition_2)|Check all the conditions specified in assertAll even if somecondition fails<br>**Ex:** <br> assertAll(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,codeWorstBMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,codeWorst.getWeight())<br>)|
+|assertAll(assert_Condition_1,assert_Condition_2)|Check all the conditions specified in assertAll even if somecondition fails<br>**Ex:** <br> assertAll(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,codeWorstBMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,codeWorst.getWeight())<br>)<br>This is mostly used in **Object comparison**|
 |assertNull| It validates whether the return Value is Null<br>**Ex:** assertNull(BMICalculator.findCoderWithWorstBMI(coders))<br>|
+|assertArrayEquals(expectedArray,receivedArr)|Comparing 2 Arrays|
+|||
+
+
+
+
+**Annotations used:**
+
+|Annotations|Usage|
+|--|--|
+|@Test|Mark the method as TestMethod|
+|@BeforeEach|Execute the Method **before every** Test method|
+|@AfterEach|Execute the Method **After every** Test method|
+|@BeforeAll|Execute the method **only once** before the Test Class is executed, It should be applied over **Static** Method|
+|@AfterAll|Execute the method **only once** after the Test Class is executed, It should be applied over **Static** Method|
 
 We cover the following scenarios
 
