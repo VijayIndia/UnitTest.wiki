@@ -1,19 +1,17 @@
-                                                  `Index`
+                                                  Index
                                                 i)Uses of Unit Test
-                                                ii)Junit5 requirments
-                                               `iii)Annotations`
-                                              `ii)Asserts`
-                                              `iii)TestSuites`
-                                               `iv)Exception`
-                                                `v)Performance`
-                                               `vi)Parameterized Test`
+                                                ii)Junit5 requirements
+                                                iii)Annotations
+                                                iv)Asserts
+                                                 v)Junit4 Vs Junit5
+                                               
 
 **Uses of Unit Test:**<br>
 i)Increases Developer's Confidence<br>
 ii)Write Cleaner, Reusable code<br>
 iii)Lower Cost Of Mistakes<br>
 
-**Junit5:**<br>
+**Junit5 Requirements**<br>
 i)It requires Java 8 or above<br>
 ii)It requires the following jars<br>
 
@@ -36,19 +34,6 @@ ii)It requires the following jars<br>
             <scope>test</scope>
         </dependency>
 
-
-|Conditions |Explanation         |Exampl|
-|-----------|--------------------|--|
-|assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
-|assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
-|assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
-|assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
-|assertAll(assert_Cond1,assert_Cond2)|1.Check all the subconditions specified even if it fails<br>2.This is mostly used in **Object comparison**| **assertAll**(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,BMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,BMI.getWeight())<br>)<br>|
-|assertNull| It validates whether the return Value is Null| **assertNull**(BMICalculator.findCoderWithWorstBMI(coders))<br>|
-|assertArrayEquals(expArr,receivedArr)|Comparing 2 Arrays|double[] expectedBMIScores={18.52,29.59,19.53};<br>double[] receivedBMIScores=BMI.getScores(coders);<br>**assertArrayEquals**(expectedBMIScores,receivedBMIScores);<br>|
-|assertTimeout(Duration,executable)|i)Performance Testing of a Method can be tested|**@Test**<br>public void testFindCodersWithWorstBMI(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List<Coder> coders=new ArrayList<>();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(int i=0;i<10000;i++){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coders.add(new Coder(i+1.0,10.0+i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executable executable=()->BMI.findCoders(coders);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**assertTimeout**(Duration.ofMillis(20),executable);<br>}<br>|
-|assumeTrue|i)This will not fail the TestCase but it will throw the Exception <br>ii)It will prevent the testcase from executing based on this condition<br>|**@Test**<br>public void testExecuteOnlyInProdEnvironment(){<br>**assumeTrue**(this.environment.equals("prod"));<br>List<Coder> coders=new ArrayList<>();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(int i=0;i<10000;i++){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coders.add(new Coder(i+1.0,10.0+i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executable executable=()->BMI.findCoders(coders);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assertTimeout(Duration.ofMillis(20),executable);<br>}<br>}|
-
 **Annotations used:**
 
 |Annotations|Usage|Example|
@@ -66,6 +51,22 @@ ii)It requires the following jars<br>
 |@Nested|i)Its used inorder to Group the TestCase Methods based on testedMethod(under src/main/*)<br>ii)It uses innerclass concept to group testcases|public class BMICalculatorTest {<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Nested**<br>&nbsp;&nbsp;&nbsp;&nbsp;class isDietRecommended{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Test<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void test(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// fail("Nothing Yet Implemented");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp; **@Nested**<br>&nbsp;&nbsp;&nbsp;&nbsp; class findCoderWithWorstBMI{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Test<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void test(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// fail("Nothing Yet Implemented");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}| 
 |@DisplayName|To rename the TestCase name|@Test<br>**@Displayed(name="prodTestCase")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
 |@Disabled|i)To mark a TestCase as disabled<br>ii)Its equivalent to **@Ignore**(Junit4)|@Test<br>**@Disabled("Run only in Prod")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
+
+
+**Assertion:**
+
+|Conditions |Explanation         |Example|
+|-----------|--------------------|--|
+|assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
+|assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
+|assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
+|assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
+|assertAll(assert_Cond1,assert_Cond2)|1.Check all the subconditions specified even if it fails<br>2.This is mostly used in **Object comparison**| **assertAll**(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,BMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,BMI.getWeight())<br>)<br>|
+|assertNull| It validates whether the return Value is Null| **assertNull**(BMICalculator.findCoderWithWorstBMI(coders))<br>|
+|assertArrayEquals(expArr,receivedArr)|Comparing 2 Arrays|double[] expectedBMIScores={18.52,29.59,19.53};<br>double[] receivedBMIScores=BMI.getScores(coders);<br>**assertArrayEquals**(expectedBMIScores,receivedBMIScores);<br>|
+|assertTimeout(Duration,executable)|i)Performance Testing of a Method can be tested|**@Test**<br>public void testFindCodersWithWorstBMI(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List<Coder> coders=new ArrayList<>();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(int i=0;i<10000;i++){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coders.add(new Coder(i+1.0,10.0+i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executable executable=()->BMI.findCoders(coders);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**assertTimeout**(Duration.ofMillis(20),executable);<br>}<br>|
+|assumeTrue|i)This will not fail the TestCase but it will throw the Exception <br>ii)It will prevent the testcase from executing based on this condition<br>|**@Test**<br>public void testExecuteOnlyInProdEnvironment(){<br>**assumeTrue**(this.environment.equals("prod"));<br>List<Coder> coders=new ArrayList<>();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(int i=0;i<10000;i++){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coders.add(new Coder(i+1.0,10.0+i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executable executable=()->BMI.findCoders(coders);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assertTimeout(Duration.ofMillis(20),executable);<br>}<br>}|
+
 
 **Junit-4 Vs Junit-5 :**
 
