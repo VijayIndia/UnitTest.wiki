@@ -27,18 +27,14 @@ ii)It requires the following jars<br>
         </dependency>
 
 
-|Conditions |Explanation         |
-|-----------|--------------------| 
-|assertTrue(booleanCondition)|Checks condition is True|
-|assertFalse(boolanCondition)|Checks condition is False|
-|assertThrows(Exception.class,Executable)|Checks whether the returned Executable is an Exception<br> **Ex:** <br>org.junit.jupiter.api.function.Executable executable=()-> BMICalculator.isDietRecommended(100,0.0);<br>assertThrows(ArithmeticException.class,executable);|
-|assertAll(assert_Condition_1,assert_Condition_2)|Check all the conditions specified in assertAll even if somecondition fails<br>**Ex:** <br> assertAll(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,codeWorstBMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,codeWorst.getWeight())<br>)<br>This is mostly used in **Object comparison**|
-|assertNull| It validates whether the return Value is Null<br>**Ex:** assertNull(BMICalculator.findCoderWithWorstBMI(coders))<br>|
-|assertArrayEquals(expectedArray,receivedArr)|Comparing 2 Arrays|
-|||
-
-
-
+|Conditions |Explanation         |Exampl|
+|-----------|--------------------|--|
+|assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
+|assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
+|assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
+|assertAll(assert_Cond1,assert_Cond2)|Check all the subconditions specified even if it fails<br>This is mostly used in **Object comparison**| **assertAll**(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(1.82,BMI.getHeight()),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;()->assertEquals(98.0,BMI.getWeight())<br>)<br>|
+|assertNull| It validates whether the return Value is Null| **assertNull**(BMICalculator.findCoderWithWorstBMI(coders))<br>|
+|assertArrayEquals(expArr,receivedArr)|Comparing 2 Arrays|double[] expectedBMIScores={18.52,29.59,19.53};<br>double[] receivedBMIScores=BMI.getScores(coders);<br>**assertArrayEquals**(expectedBMIScores,receivedBMIScores);<br>|
 
 **Annotations used:**
 
