@@ -1,3 +1,13 @@
+                                                  `Index`
+                                                i)Uses of Unit Test
+                                                ii)Junit5 requirments
+                                               `iii)Annotations`
+                                              `ii)Asserts`
+                                              `iii)TestSuites`
+                                               `iv)Exception`
+                                                `v)Performance`
+                                               `vi)Parameterized Test`
+
 **Uses of Unit Test:**<br>
 i)Increases Developer's Confidence<br>
 ii)Write Cleaner, Reusable code<br>
@@ -29,6 +39,7 @@ ii)It requires the following jars<br>
 
 |Conditions |Explanation         |Exampl|
 |-----------|--------------------|--|
+|assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
 |assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
 |assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
 |assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
@@ -43,10 +54,10 @@ ii)It requires the following jars<br>
 |Annotations|Usage|Example|
 |--|--|--|
 |@Test|Mark the method as TestMethod|**@Test**<br>void testIsDietRecommended(){<br>&nbsp;&nbsp;&nbsp;&nbsp;assertTrue(BMICalculator.isDietRecommended(89,1.72));<br>}|
-|@BeforeEach|Execute the Method **before every** Test method|**@BeforeEach**<br>public void setup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;dietPlanner=new DietPlanner(20,30,50);<br>}<br>|
-|@AfterEach|Execute the Method **After every** Test method|**@AfterEach**<br>public void afterSetup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After Each Case");<br>}|
-|@BeforeAll|Execute the method **only once** before the Test Class is executed,<br> It should be applied over **Static** Method|**@BeforeAll**<br>public static void setupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Before All");<br>}<br>|
-|@AfterAll|Execute the method **only once** after the Test Class is executed,<br> It should be applied over **Static** Method|**@AfterAll**<br>public static void afterSetupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After All");<br>}<br>|
+|@BeforeEach|i)Execute the Method **before every** Test method<br>ii)Equivalent to **@Before**(Junit4)|**@BeforeEach**<br>public void setup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;dietPlanner=new DietPlanner(20,30,50);<br>}<br>|
+|@AfterEach|i)Execute the Method **After every** Test method<br>ii)Equivalent to **@After**(Junit4)|**@AfterEach**<br>public void afterSetup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After Each Case");<br>}|
+|@BeforeAll|i)Execute the method **only once** before the Test Class is executed,<br> It should be applied over **Static** Method<br>iii)Equal to **@BeforeClass**(Junit4)|**@BeforeAll**<br>public static void setupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Before All");<br>}<br>|
+|@AfterAll|i)Execute the method **only once** after the Test Class is executed,<br> ii)It should be applied over **Static** Method<br>iii)Equal to **@AfterClass**(Junit4)|**@AfterAll**<br>public static void afterSetupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After All");<br>}<br>|
 |@ParameterizedTest|1.To test a Method by passing dynamic parameters<br>2.We can name the Parameters using **@ParameterizedTest(name="")**|
 |@ValueSource|To test a Method for **1 Parameter** with different Possible Values<br>| **@ParameterizedTest**<br>**@ValueSource(doubles={89.0,95.0,110.0})**<br>public void testParameters(Double param){<br>&nbsp;&nbsp;&nbsp;&nbsp;double w=param;<br>&nbsp;&nbsp;&nbsp;&nbsp;double h=1.72;<br>&nbsp;&nbsp;&nbsp;&nbsp;boolean expected=BMIClass.isTest(w,h);<br>&nbsp;&nbsp;&nbsp;&nbsp;assertTrue(expected);<br>}<br> |
 |@CsvSource|To test a Method for **Multiple Parameter** with different Possible Values<br>|**@ParameterizedTest(name ="weight={0},height={1}")**<br>**@CsvSource(value={"89.0,1.72","95.0,1.75","110.0,1.78"})**<br>public void testParameters(Double weight,Double height){<br>&nbsp;&nbsp;&nbsp;&nbsp;double w=weight;<br>&nbsp;&nbsp;&nbsp;&nbsp;double h=height;<br>&nbsp;&nbsp;&nbsp;&nbsp;boolean expected=BMIClass.isTest(w,h);<br>&nbsp;&nbsp;&nbsp;&nbsp;assertTrue(expected);<br>}|
@@ -54,32 +65,21 @@ ii)It requires the following jars<br>
 |@RepeatedTest|i)It can be used to Repeat the Same testcase multiple times<br>ii)This can be used for scenarios such as<br> &nbsp;&nbsp;&nbsp;a)Random Variables<br>&nbsp;&nbsp;&nbsp;b)Multi-Threading<br>&nbsp;&nbsp;&nbsp;c)Method changes its state|**@RepeatedTest(value=10,name=RepeatedTest.LONG_DISPLAY_NAME)**<br>void testIsDietRecommended_Repeated(){<br>&nbsp;&nbsp;&nbsp;assertTrue(BMICalculator.isDiet(Math.random()*89,1.72));<br>}<br>|
 |@Nested|i)Its used inorder to Group the TestCase Methods based on testedMethod(under src/main/*)<br>ii)It uses innerclass concept to group testcases|public class BMICalculatorTest {<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Nested**<br>&nbsp;&nbsp;&nbsp;&nbsp;class isDietRecommended{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Test<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void test(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// fail("Nothing Yet Implemented");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp; **@Nested**<br>&nbsp;&nbsp;&nbsp;&nbsp; class findCoderWithWorstBMI{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Test<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void test(){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// fail("Nothing Yet Implemented");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}| 
 |@DisplayName|To rename the TestCase name|@Test<br>**@Displayed(name="prodTestCase")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
-|@Disabled|i)To mark a TestCase as disabled<br>ii)Its equivalent to @Ignore|@Test<br>**@Disabled("Run only in Prod")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
+|@Disabled|i)To mark a TestCase as disabled<br>ii)Its equivalent to **@Ignore**(Junit4)|@Test<br>**@Disabled("Run only in Prod")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
 
-We cover the following scenarios
+**Junit-4 Vs Junit-5 :**
 
-i)Annotations
+|Junit-5|Junit-4|
+|-------|-------|
+|@BeforeEach|@Before|
+|@AfterEach|@After|
+|@BeforeAll|@BeforeClass|
+|@AfterAll|@AfterClass|
+|@Disabled|@Ignore|
+|'public' access -Not Mandatory|'public' -required|
+|assertThrows(Exception.class,executable)|@Test(expected=Exception.class)|
+|assertTimeout(Duration.ofMillis(),executable)|@Test(timeout=1)|
 
-ii)Asserts
-
-iii)TestSuites
-
-iv)Exception
-
-v)Performance
-
-vi)Parameterized Test
-
-**Assert:**
-
-| Assert Condition | Usage |
-| ----------- | ---------- |  
-| assertEquals | Check Whether Condition -I/P & O/p matches (Data type can be int,String or any type)|
-| assertTrue   | Check Whether Condition is True|
-| assertFalse  | Check Whether Condition is False|
-
- 
-Junit-5 :
       
 
       
