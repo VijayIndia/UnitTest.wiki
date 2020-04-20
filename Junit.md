@@ -16,7 +16,7 @@ iii)Lower Cost Of Mistakes<br>
 
 ### Junit5_Requirements:<br>
 i)It requires Java 8 or above<br>
-ii)It supports Junit Platform (Base Platform), Junit Jupiter(New functionalities), Junit Vintage(Supporting Junit4)
+ii)It supports Junit Platform (Base Platform), Junit Jupiter(New functionalities), Junit Vintage(Supporting Junit4)<br>
 ii)It requires the following jars<br>
 
         <dependency>
