@@ -1,20 +1,20 @@
 # Table Of Contents<br>
-i)[Uses of Unit Test](#usesofunittest)<br>
-ii)[Junit5 Requirements](#junit5requirements:)<br>
-iii)[Annotations](#annotationsused:)<br>
-iv)Asserts<br>
-v)Junit4 Vs Junit5<br>
-vi)Best Practices<br>
-vii)[References](#referencearticles)<br>
+i)[Uses of Unit Test](#uses_of_unit_test)<br>
+ii)[Junit5 Requirements](#junit5_requirements)<br>
+iii)[Annotations](#annotations_used)<br>
+iv)[Asserts](#assertion)<br>
+v)[Junit4 Vs Junit5](#junit-4_Vs_junit-5)<br>
+vi)[Best Practices](#Best_Practices)<br>
+vii)[References](#reference_articles)<br>
                                              
 
-### Uses of Unit Test:<br>
+### Uses_of_Unit_Test:<br>
 i)Increases Developer's Confidence<br>
 ii)Write Cleaner, Reusable code<br>
 iii)Lower Cost Of Mistakes<br>
 
 
-### Junit5 Requirements:<br>
+### Junit5_Requirements:<br>
 i)It requires Java 8 or above<br>
 ii)It supports Junit Platform (Base Platform), Junit Jupiter(New functionalities), Junit Vintage(Supporting Junit4)
 ii)It requires the following jars<br>
@@ -38,7 +38,7 @@ ii)It requires the following jars<br>
             <scope>test</scope>
         </dependency>
 
-### Annotations Used:
+### Annotations_Used:
 
 |Annotations|Usage|Example|
 |--|--|--|
@@ -57,7 +57,7 @@ ii)It requires the following jars<br>
 |@Disabled|i)To mark a TestCase as disabled<br>ii)Its equivalent to **@Ignore**(Junit4)<br>iii)It can also be used to disable a class |@Test<br>**@Disabled("Run only in Prod")**<br>public void testExecuteOnlyInProdEnvironment(){<br>}<br>|
 
 
-**Assertion:**
+### Assertion:
 
 |Conditions |Explanation         |Example|
 |-----------|--------------------|--|
@@ -73,7 +73,7 @@ ii)It requires the following jars<br>
 |assumeTrue|i)This will not fail the TestCase but it will throw the Exception <br>ii)It will prevent the testcase from executing based on this condition<br>|**@Test**<br>public void testExecuteOnlyInProdEnvironment(){<br>**assumeTrue**(this.environment.equals("prod"));<br>List<Coder> coders=new ArrayList<>();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(int i=0;i<10000;i++){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coders.add(new Coder(i+1.0,10.0+i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executable executable=()->BMI.findCoders(coders);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assertTimeout(Duration.ofMillis(20),executable);<br>}<br>}|
 
 
-**Junit-4 Vs Junit-5 :**
+### Junit-4_Vs_Junit-5:
 
 |Junit-5|Junit-4|
 |-------|-------|
@@ -87,11 +87,11 @@ ii)It requires the following jars<br>
 |assertThrows(Exception.class,executable)|@Test(expected=Exception.class)|
 |assertTimeout(Duration.ofMillis(),executable)|@Test(timeout=1)|
 
-**Best Practices:**<br>
+### Best_Practices:<br>
 i)Each Unit Test should be readable within 30 seconds<br>
 ii)Should Fail only when there is a bug in Code<br>
  
-### ReferenceArticles
+### Reference_Articles:
 http://xunitpatterns.com/
       
 
