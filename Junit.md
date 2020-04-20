@@ -5,7 +5,7 @@
                                                 iv)Asserts
                                                  v)Junit4 Vs Junit5
                                                 vi)Best Practices
-                                               vii)[References](./Junit#References)
+                                               vii)[References](#ReferenceArticles)
                                                
 
 ## Uses_of_Unit_Test:<br>
@@ -91,7 +91,7 @@ ii)It requires the following jars<br>
 i)Each Unit Test should be readable within 30 seconds<br>
 ii)Should Fail only when there is a bug in Code<br>
  
-## Reference Articles: <br>
+### ReferenceArticles: <br>
 http://xunitpatterns.com/
       
 
