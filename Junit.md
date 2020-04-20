@@ -39,7 +39,7 @@ ii)It requires the following jars<br>
 |Annotations|Usage|Example|
 |--|--|--|
 |@Test|Mark the method as TestMethod|**@Test**<br>void testIsDietRecommended(){<br>&nbsp;&nbsp;&nbsp;&nbsp;assertTrue(BMICalculator.isDietRecommended(89,1.72));<br>}|
-|@BeforeEach|i)Execute the Method **before every** Test method<br>ii)Equivalent to **@Before**(Junit4)|**@BeforeEach**<br>public void setup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;dietPlanner=new DietPlanner(20,30,50);<br>}<br>|
+|@BeforeEach|i)Execute the Method **before every** Test method<br>ii)Equivalent to **@Before**(Junit4)<br>iii)If needed to know what class is being loaded,we can use a Parameter **TestInfo** |**@BeforeEach**<br>public void setup(**TestInfo** info){<br>&nbsp;&nbsp;&nbsp;&nbsp;dietPlanner=new DietPlanner(20,30,50);<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("info->"+info.getDisplayName())<br>}<br>|
 |@AfterEach|i)Execute the Method **After every** Test method<br>ii)Equivalent to **@After**(Junit4)|**@AfterEach**<br>public void afterSetup(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After Each Case");<br>}|
 |@BeforeAll|i)Execute the method **only once** before the Test Class is executed,<br> It should be applied over **Static** Method<br>iii)Equal to **@BeforeClass**(Junit4)|**@BeforeAll**<br>public static void setupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Before All");<br>}<br>|
 |@AfterAll|i)Execute the method **only once** after the Test Class is executed,<br> ii)It should be applied over **Static** Method<br>iii)Equal to **@AfterClass**(Junit4)|**@AfterAll**<br>public static void afterSetupAll(){<br>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("After All");<br>}<br>|
