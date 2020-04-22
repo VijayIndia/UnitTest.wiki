@@ -8,6 +8,24 @@
 |2.Dummy implementation of the Dependency Method(Method calls made by the MethodTobeTested internally)|2.Creating Objects to simulate the behaviour of real objects|
 |3.**Disadvantages:**<br> &nbsp;&nbsp;&nbsp;&nbsp;i)Maintenance of Stub is difficult-Adding or changing logic needs to be updated frequently<br>&nbsp;&nbsp;&nbsp;&nbsp;ii)Different data needs to be returned on dynamic needs is difficult to implement|3.**Advantages:**<br>i)When a method is not mocked but if its invoked it will return a default value ii)It offers more functionality than Stubbing<br>iii)We can know how many times a particular mock method has been invoked<br>|
 
+**Mockito Requirements:**<br>
+
+         <!-- To support Mockito -->
+         <dependency>
+               <groupId>org.mockito</groupId>
+               <artifactId>mockito-all</artifactId>
+               <version>1.10.19</version>
+               <scope>test</scope>
+         </dependency>
+         <!-- To support Hamcrest Syntax for assertThat function-->
+         <dependency>
+               <groupId>org.hamcrest</groupId>
+               <artifactId>hamcrest-library</artifactId>
+               <version>1.3</version>
+               <scope>test</scope>
+         </dependency>
+
+
 **Prerequisites:**
 
 |Configure Static Imports for Mockito Packages|
