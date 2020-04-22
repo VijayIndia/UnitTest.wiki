@@ -35,11 +35,20 @@
 **Step 2:Setting Expectations:**<br>
 |Setting Expectations |Example|Description|   
 |---------------------|----|-----|
-|when().thenReturn()|when(methodInvocation).thenReturn(value1)|When method invoked returns value1(all times)|        
-|when().thenReturn().thenReturn()|when(methodInvocation).thenReturn(value1).thenReturn(value2)|When method invoked returns value1(1st time)<br> value2(2nd time)|
-|when(method(anyInt())).thenReturn()|when(methodInvocation(anyInt())).thenReturn(value1)|When method invoked with any Integer,then return value1(all times)|
-|when(method(anyInt()).thenThrow())|when(methodInvocation(anyInt())<br>.thenThrow(new RuntimeException("Error Message"))|When method invoked with any Integer,then it throws UserDefinedException |
-|given().willReturn()|given(methodInvocation).willReturn(value1)|When method invoked returns value1(all times)|
+|when().thenReturn()|**when**(methodInvocation)<br>.**thenReturn**(value1)|When method is invoked returns value1(all times)|        
+|when().thenReturn().thenReturn()|**when**(methodInvocation)<br>.**thenReturn**(value1).thenReturn(value2)|When method is invoked returns value1(1st time)<br> value2(2nd time)|
+|when(method(anyInt())).thenReturn()|**when**(methodInvocation(anyInt()))<br>.**thenReturn**(value1)|When method is invoked with any Integer,then return value1(all times)|
+|when(method(anyInt()).thenThrow())|**when**(methodInvocation(anyInt())<br>.**thenThrow**(<br>new RuntimeException("Error Msg")<br>)|When method is invoked with any Integer,then it throws UserDefinedException |
+|given().willReturn()|**given**(methodInvocation)<br>.**willReturn**(value1)|i)Its a BDD Style of when().thenReturn()<br>ii)When method is invoked returns value1(all times)|
+
+**Step 3:Verifying:**
+  
+|Usage|Example|Reason|
+|-----|---|---|
+|**verify**(mockName)<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with a Particular Parameter|
+|**verify**(mockName,**never**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**never()**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has not been called with that Particular Parameter|
+|**verify**(mockName,**times**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**times(1)**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with that Particular Parameter ,'n' Number of times|
+|**verify**(mockName,**atLeastOnce**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**atLeastOnce()**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with that Particular Parameter at least Once|
 
 We cover the following scenarios
 
