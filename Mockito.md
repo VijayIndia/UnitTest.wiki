@@ -57,8 +57,12 @@
 |when().thenReturn().thenReturn()|When method is invoked returns<br> value1(1st time)<br> value2(2nd time)|**when**(methodInvocation)<br>.**thenReturn**(value1).thenReturn(value2)|
 |when(method(anyInt())).thenReturn()|When method is invoked with any Integer,then return value1(all times)|**when**(methodInvocation(anyInt()))<br>.**thenReturn**(value1)|
 |when(method(anyInt()).thenThrow())|When method is invoked with any Integer,then it throws UserDefinedException |**when**(methodInvocation(anyInt())<br>.**thenThrow**(<br>new RuntimeException("Error Msg")<br>)|
+|when(method(any(*.class))).thenReturn(1)|When method is invoked with Order class object,then Return value1(alltimes)|**when**(methodInvocation(**any**(Order.class))).**thenReturn**(1)|
 |given().willReturn()|i)Its a BDD Style of when().thenReturn()<br>ii)When method is invoked returns value1(all times)|**given**(methodInvocation)<br>.**willReturn**(value1)|
 |stub().toReturn()|||
+|doNothing().when().methodName()|i)When a Method is called <br> return nothing (all times)|**doNothing()<br>.when(mock)**<br>.methodName()|
+|doThrow().when().methodName()|i)i)When a Method is called <br> throw Exception(all times)|**doThrow()<br>.when(mock)**<br>.methodName()|
+|doNothing().doThrow().when().methodName()|i)When a Method is called <br> return nothing (1st time)<br> return Exception(2nd time)<br>|**doNothing()<br>.doThrow(Exception.class)<br>.when(mock)**<br>.methodName()|
 
 **Step 3:Verifying:**
   
@@ -71,6 +75,7 @@
 |**verify**(mockName,**times**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter ,'n' Number of times|**verify**(todoServiceMock,**times(1)**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeastOnce**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast Once|**verify**(todoServiceMock,**atLeastOnce()**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeast**(numberOfTimes))<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast certain number of times|**verify**(todoServiceMock,**atLeast(5)**)<br>.deleteTodo("Learn To Dance")|
+|||
 
 **Argument Captors:**<br>
 
@@ -93,7 +98,7 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 **Annotation Vs Static function:**<br>
 |Annotation|Annotation Example|Static function|
 |----------|---------------|---------------|
-|@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner<br>ii)it will run before and after the test cases are run||
+|@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner<br>ii)it will run before and after the test cases are run|@Before<br>public void setup(){<br> &nbsp;&nbsp;&nbsp;&nbsp;**MockitoAnnotations.initMocks(this)**;<br>}|
 |@Rule|i)Its the most preferred format than JunitRunner.class<br>ii)While using @Rule ,you can remove the @RunWith a annotation from code<br>ii)It will support multiple JunitRunner at the same time<br>ii)Just like MockitoJunitRunner,it will also run before and after the test classes are run|**@Rule**<br>public MockitoRule mockitoRule=MockitoJunit.rule();<br>//Its the equivalent of @RunWith(MockitoJUnitRunner.class)|
 |@Mock|i)It will make sure the whole class is **completely mocked**<br><br>import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>}|TodoService todoServiceMock=mock(TodoService.class);|
 |@Spy|i)It will make sure the class is **partially mocked**<br>ii)Spy is used in legacy system,where we don't have access to certain dependencies.<br><br>import static org.mockito.Mockito.spy;<br>**@Spy**<br>List arrayListSpy;<br>|List arrayListSpy=spy(ArrayList.class)|
@@ -101,24 +106,9 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 |@Captor|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Captor**<br>&nbsp;&nbsp; ArgumentCaptor\<String\> strArg;<br>}|ArgumentCaptor\<String\> stringArgumentCaptor=ArgumentCaptor.forClass(String.class); ||
 
 
-We cover the following scenarios
-
-i)Stubs
-
-ii)Spy
-
-iii)Basic Mocking
-
-iv)Verification
-
-v)Matchers
-
-vi)Argument Captures
-
-vii)MockitoJunitRunner
-
-viii)MockitoJunitRule
- 
+**Best Practices:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)F.I.R.S.T Principle -**F**ast **I**ndependent **R**epeatable **S**elfValidating **T**imely<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)Test Doubles-Mocking the real object and a stunt double is helping to perform the unit Test<br>
 
 **Mockito Vs EasyMock:**<br>
 
