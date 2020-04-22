@@ -58,6 +58,7 @@
 |when(method(anyInt())).thenReturn()|When method is invoked with any Integer,then return value1(all times)|**when**(methodInvocation(anyInt()))<br>.**thenReturn**(value1)|
 |when(method(anyInt()).thenThrow())|When method is invoked with any Integer,then it throws UserDefinedException |**when**(methodInvocation(anyInt())<br>.**thenThrow**(<br>new RuntimeException("Error Msg")<br>)|
 |given().willReturn()|i)Its a BDD Style of when().thenReturn()<br>ii)When method is invoked returns value1(all times)|**given**(methodInvocation)<br>.**willReturn**(value1)|
+|stub().toReturn()|||
 
 **Step 3:Verifying:**
   
@@ -93,7 +94,7 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 |Annotation|Annotation Example|Static function|
 |----------|---------------|---------------|
 |@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner<br>ii)it will run before and after the test cases are run||
-|@Rule|i)It will support multiple JunitRunner at the same time<br>ii)Just like MockitoJunitRunner,it will also run before and after the test cases are run|**@Rule**<br>public MockitoRule mockitoRule=MockitoJunit.rule();<br>//Its the equivalent of @RunWith(MockitoJUnitRunner.class)|
+|@Rule|i)Its the most preferred format than JunitRunner.class<br>ii)While using @Rule ,you can remove the @RunWith a annotation from code<br>ii)It will support multiple JunitRunner at the same time<br>ii)Just like MockitoJunitRunner,it will also run before and after the test classes are run|**@Rule**<br>public MockitoRule mockitoRule=MockitoJunit.rule();<br>//Its the equivalent of @RunWith(MockitoJUnitRunner.class)|
 |@Mock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>}|TodoService todoServiceMock=mock(TodoService.class);|
 |@InjectMock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>&nbsp;&nbsp;&nbsp;&nbsp;**@InjectMock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoBusinessImpl todoBusImpl;<br>}|TodoService todoServiceMock=mock(TodoService.class);<br>TodoBusinessImpl todoBusImpl=new TodoBusinessImpl **(todoServiceMock)** ;|
 |@Captor|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Captor**<br>&nbsp;&nbsp; ArgumentCaptor\<String\> strArg;<br>}|ArgumentCaptor\<String\> stringArgumentCaptor=ArgumentCaptor.forClass(String.class); ||
