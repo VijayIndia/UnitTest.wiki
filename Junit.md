@@ -63,12 +63,15 @@ ii)It requires the following jars<br>
 |-----------|--------------------|--|
 |assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
 |assertThat(expected,is(actual))|i)Its Equivalent of assertEquals in BDD Style<br>i)Check Whether Condition -I/P & O/p matches<br>|**assertThat**(list.size(),**is**(2))|
-|assertThat(expected,hasSize())||**assertThat**(scores,**hasSize**(4))|
-|assertThat(expected,hasItems())||**assertThat**(scores,**hasItems**(100,101))|
-|assertThat(expected,everyItem(greaterThan()))||**assertThat**(scores,**everyItem(greaterThan**(4)))|
-|assertThat(expected,everyItem(lessThan()))||**assertThat**(scores,**everyItem(lessThan**(4)))|
-|assertThat(expected,isEmptyString())||**assertThat**(scores,**isEmptyString()**)|
-|assertThat(expected,isEmptyOrNullString())||**assertThat**(scores,**isEmptyOrNullString()**)|
+|assertThat(expected,hasSize())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**hasSize**(4))|
+|assertThat(expected,hasItems())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**hasItems**(100,101))|
+|assertThat(expected,everyItem(greaterThan()))|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**everyItem(greaterThan**(4)))|
+|assertThat(expected,everyItem(lessThan()))|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**everyItem(lessThan**(4)))|
+|assertThat(expected,isEmptyString())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**isEmptyString()**)|
+|assertThat(expected,isEmptyOrNullString())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**isEmptyOrNullString()**)|
+|assertThat(expected,arrayWithSize())|i)It requires hamcrest-library.jar to be added|**assertThat**(marksArr,**arrayWithSize**(3))|
+|assertThat(expected,arrayContaining())|i)It requires hamcrest-library.jar to be added<br>ii)It expects the elements to be present in the provided order|**assertThat**(marksArr,**arrayContaining**(100,98,97))|
+|assertThat(expected,arrayContainingInAnyOrder())|i)It requires hamcrest-library.jar to be added<br>|**assertThat**(marksArr,**arrayContainingInAnyOrder**(100,98,97))|
 |assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
 |assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
 |assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
