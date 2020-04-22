@@ -63,6 +63,7 @@ ii)It requires the following jars<br>
 |-----------|--------------------|--|
 |assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
 |assertThat(expected,is(actual))|i)Its Equivalent of assertEquals in BDD Style<br>i)Check Whether Condition -I/P & O/p matches<br>|**assertThat**(list.size(),**is**(2))|
+|assertThat(expected,is(equalTo(actual)))|i)Its Equivalent of assertEquals in BDD Style<br>i)Check Whether Condition -I/P & O/p matches<br>|**assertThat**(list,**is(equalTo**(actualList))|
 |assertThat(expected,hasSize())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**hasSize**(4))|
 |assertThat(expected,hasItems())|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**hasItems**(100,101))|
 |assertThat(expected,everyItem(greaterThan()))|i)It requires hamcrest-library.jar to be added|**assertThat**(scores,**everyItem(greaterThan**(4)))|
