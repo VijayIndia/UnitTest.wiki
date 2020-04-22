@@ -24,7 +24,7 @@
 |-------------------------|-------|
 |**Step 1:** Stubbing(Mocking) | TodoService todoServiceMock = **mock**(TodoServic.class) |
 |**Step 2:** Setting Expectations(when,thenReturn,thenThrow) | **when**(todoServiceMock.retriveTodos("Dummy"))**.thenReturn**(todos));|
-|**Step 3:** Verifying(verify,matchers etc) ||
+|**Step 3:** Verifying(verify,matchers etc) |**verify**(todoServiceMock).deleteTodo("Learn To Dance")|
 
 **Step 1:Different Ways of Mocking:**<br>
 |Methods|Examples|
@@ -49,6 +49,7 @@
 |**verify**(mockName,**never**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**never()**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has not been called with that Particular Parameter|
 |**verify**(mockName,**times**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**times(1)**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with that Particular Parameter ,'n' Number of times|
 |**verify**(mockName,**atLeastOnce**())<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**atLeastOnce()**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with that Particular Parameter at least Once|
+|**verify**(mockName,**atLeast**(numberOfTimes))<br>.dependentMethod(paramValueToCheck)|**verify**(todoServiceMock,**atLeast(5)**)<br>.deleteTodo("Learn To Dance")|Verify whether the DependentMethod has been called with that Particular Parameter at least certain number of times|
 
 We cover the following scenarios
 
