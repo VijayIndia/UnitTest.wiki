@@ -62,6 +62,7 @@ ii)It requires the following jars<br>
 |Conditions |Explanation         |Example|
 |-----------|--------------------|--|
 |assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
+|assertThat(expected,is(actual))|i)Its Equivalent of assertEquals in BDD Style<br>i)Check Whether Condition -I/P & O/p matches<br>|**assertThat**(list.size(),**is**(2))|
 |assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
 |assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
 |assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
