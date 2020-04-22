@@ -46,10 +46,30 @@
 |Usage|Example|Reason|
 |-----|---|---|
 |**verify**(mockName)<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with a Particular Parameter|**verify**(todoServiceMock)<br>.deleteTodo("Learn To Dance")|
+|**then**(mockName)<br>.**should**()<br>.dependentMethod(paramValueToCheck)|i)Its the BDD Syntax of Verify.<br>ii)Verify whether the DependentMethod has been called with a Particular Parameter|**then**(todoServiceMock)<br>.**should**()<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**never**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has not been called with that Particular Parameter|**verify**(todoServiceMock,**never()**)<br>.deleteTodo("Learn To Dance")|
+|**then**(mockName)<br>.**should(never**())<br>.dependentMethod(paramValueToCheck)|i)Its the BDD Syntax of Verify..never()<br>ii)Verify whether the DependentMethod has not been called with that Particular Parameter|**then**(todoServiceMock)<br>.**should(never())**<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**times**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter ,'n' Number of times|**verify**(todoServiceMock,**times(1)**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeastOnce**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast Once|**verify**(todoServiceMock,**atLeastOnce()**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeast**(numberOfTimes))<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast certain number of times|**verify**(todoServiceMock,**atLeast(5)**)<br>.deleteTodo("Learn To Dance")|
+
+**Argument Captors:**<br>
+
+There are 3 Steps for Capturing the value of an Argument.It varies when its executed once and multiple times<br>
+
+**Method executed only once:**
+|Steps |Syntax|
+|------|------|
+|Step 1:Declare Argument Captor| **ArgumentCaptor<String>** stringArgumentCaptor =**ArgumentCaptor.forClass(**String.class**)**; |
+|Step 2:Declare Argument Captor on Specific Method call|then(mock).should().deleteTodo(**stringArgumentCaptor.capture()**);|
+|Step 3:Capture Argument|assertThat(**stringArgumentCaptor.getValue()**,is("Learn to Dance"));|
+
+**Method executed 'n' number of times:**
+|Steps |Syntax|
+|------|------|
+|Step 1:Declare Argument Captor| **ArgumentCaptor<String>** stringArgumentCaptor =**ArgumentCaptor.forClass(**String.class**)**; |
+|Step 2:Declare Argument Captor on Specific Method call|then(mock).should(**times(2)**).deleteTodo(**stringArgumentCaptor.capture()**);|
+|Step 3:Capture Argument|assertThat(**stringArgumentCaptor.getAllValues()**.size(),is(2));|
 
 We cover the following scenarios
 
