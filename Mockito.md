@@ -92,10 +92,12 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 **Annotation Vs Static function:**<br>
 |Annotation|Annotation Example|Static function|
 |----------|---------------|---------------|
-|@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner||
+|@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner<br>ii)it will run before and after the test cases are run||
+|@Rule|i)It will support multiple JunitRunner at the same time<br>ii)Just like MockitoJunitRunner,it will also run before and after the test cases are run|**@Rule**<br>public MockitoRule mockitoRule=MockitoJunit.rule();<br>//Its the equivalent of @RunWith(MockitoJUnitRunner.class)|
 |@Mock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>}|TodoService todoServiceMock=mock(TodoService.class);|
 |@InjectMock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>&nbsp;&nbsp;&nbsp;&nbsp;**@InjectMock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoBusinessImpl todoBusImpl;<br>}|TodoService todoServiceMock=mock(TodoService.class);<br>TodoBusinessImpl todoBusImpl=new TodoBusinessImpl **(todoServiceMock)** ;|
 |@Captor|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Captor**<br>&nbsp;&nbsp; ArgumentCaptor\<String\> strArg;<br>}|ArgumentCaptor\<String\> stringArgumentCaptor=ArgumentCaptor.forClass(String.class); ||
+
 
 We cover the following scenarios
 
