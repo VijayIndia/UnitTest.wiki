@@ -63,6 +63,12 @@ ii)It requires the following jars<br>
 |-----------|--------------------|--|
 |assertEquals()|i)Check Whether Condition -I/P & O/p matches<br>ii)Supports Data type such as int,String or any type)|**assertEquals**("Vijay","Vijay")|
 |assertThat(expected,is(actual))|i)Its Equivalent of assertEquals in BDD Style<br>i)Check Whether Condition -I/P & O/p matches<br>|**assertThat**(list.size(),**is**(2))|
+|assertThat(expected,hasSize())||**assertThat**(scores,**hasSize**(4))|
+|assertThat(expected,hasItems())||**assertThat**(scores,**hasItems**(100,101))|
+|assertThat(expected,everyItem(greaterThan()))||**assertThat**(scores,**everyItem(greaterThan**(4)))|
+|assertThat(expected,everyItem(lessThan()))||**assertThat**(scores,**everyItem(lessThan**(4)))|
+|assertThat(expected,isEmptyString())||**assertThat**(scores,**isEmptyString()**)|
+|assertThat(expected,isEmptyOrNullString())||**assertThat**(scores,**isEmptyOrNullString()**)|
 |assertTrue(booleanCondition)|Checks condition is True|**assertTrue**(BMI.isValid(10))|
 |assertFalse(boolanCondition)|Checks condition is False|**assertFalse**(BMI.isValid(10))|
 |assertThrows(Exception.class,Executable)|Checks returned Executable is an Exception|import org.junit.jupiter.api.function.Executable;<br> Executable executable=()-> BMI.isValid(100,0.0);<br>**assertThrows**(ArithmeticException.class,executable);|
