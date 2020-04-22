@@ -116,3 +116,10 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 |-------|--------|
 |It has **nice-mock** feature,i.e when not mocked returns default value|It doesn't have that feature|
 
+**Disadvantages of Mockito:**<br>
+
+1.Can't mock a static method<br>
+2.Can't mock Constructors<br>
+3.Can't mock equals() ,hashCode()<br>
+4.Can't mock final Methods/Class<br>
+5.Can't mock Private methods<br>
