@@ -89,6 +89,14 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 |Step 2:Declare Argument Captor on Specific Method call|then(mock).should(**times(2)**).deleteTodo(**stringArgumentCaptor.capture()**);|
 |Step 3:Capture Argument|assertThat(**stringArgumentCaptor.getAllValues()**.size(),is(2));|
 
+**Annotation Vs Static function:**<br>
+|Annotation|Annotation Example|Static function|
+|----------|---------------|---------------|
+|@RunWith<br>(MockitoJUnitRunner.class)|i)It will make sure all Mocks are created and Autowired into InjectMocks properly<br>ii)1 junit class can have only 1 @RunWith junitRunner||
+|@Mock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>}|TodoService todoServiceMock=mock(TodoService.class);|
+|@InjectMock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>&nbsp;&nbsp;&nbsp;&nbsp;**@InjectMock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoBusinessImpl todoBusImpl;<br>}|TodoService todoServiceMock=mock(TodoService.class);<br>TodoBusinessImpl todoBusImpl=new TodoBusinessImpl **(todoServiceMock)** ;|
+|@Captor|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Captor**<br>&nbsp;&nbsp; ArgumentCaptor\<String\> strArg;<br>}|ArgumentCaptor\<String\> stringArgumentCaptor=ArgumentCaptor.forClass(String.class); ||
+
 We cover the following scenarios
 
 i)Stubs
