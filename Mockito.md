@@ -68,6 +68,8 @@
   
 |Usage|Example|Reason|
 |-----|---|---|
+|final **InOrder** inOrderObj = **inOrder**(mockName);<br>inOrderObj.verify(mockName).methodName(value)|i)**Inorder Verifier - Single Mock**,its used to maintain the order of execution of Verify method<br>|final **InOrder** singleInOrder=**inOrder**(daoMock);<br>singleInOrder.**verify**(daoMock).fetchBookById(1);<br>singleInOrder.verify(daoMock).fetchBookById(2);|
+|final **InOrder** inOrderObj = **inOrder**(mockName);<br>inOrderObj.verify(mockName).methodName(value)|i)**Inorder Verifier - Multi Mock**,its used to maintain the order of execution of Verify method even with multiple mocks<br>|final **InOrder** multipleInOrder=**inOrder**(daoMock,logger1Mock,logger2Mock);<br>multipleInOrder.**verify**(daoMock).fetchBookById(1);<br>multipleInOrder.**verify**(daoMock).fetchBookById(2);<br>multipleInOrder.**verify**(logger1Mock).logToOut(anyString());<br>multipleInorder.**verify**(logger2Mock).logToErr(anyString());<br>|
 |**verify**(mockName)<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with a Particular Parameter|**verify**(todoServiceMock)<br>.deleteTodo("Learn To Dance")|
 |**then**(mockName)<br>.**should**()<br>.dependentMethod(paramValueToCheck)|i)Its the BDD Syntax of Verify.<br>ii)Verify whether the DependentMethod has been called with a Particular Parameter|**then**(todoServiceMock)<br>.**should**()<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**never**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has not been called with that Particular Parameter|**verify**(todoServiceMock,**never()**)<br>.deleteTodo("Learn To Dance")|
@@ -75,7 +77,7 @@
 |**verify**(mockName,**times**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter ,'n' Number of times|**verify**(todoServiceMock,**times(1)**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeastOnce**())<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast Once|**verify**(todoServiceMock,**atLeastOnce()**)<br>.deleteTodo("Learn To Dance")|
 |**verify**(mockName,**atLeast**(numberOfTimes))<br>.dependentMethod(paramValueToCheck)|Verify whether the DependentMethod has been called with that Particular Parameter atleast certain number of times|**verify**(todoServiceMock,**atLeast(5)**)<br>.deleteTodo("Learn To Dance")|
-|||
+|**verifyNoMoreInteractions**(mockName)|Once all Verify() methods succeed,if we need to check that no more dependent method invocations happens,then we need to use this|verify(mock1).method1(value);//Succedded<br>verify(mock1).method2(value);//Succedded<br>verify(mock2).method3(value);//Succedded<br>verify(mock2).method4(value);//Succedded<br>**verifyNoMoreInteractions**(mock1);//Verifies mock1 has no invocations other than method1 & method2<br>**verifyNoMoreInteractions**(mock2);//Verifies mock2 has no invocations other than method3 & method4<br>|
 
 **Argument Captors:**<br>
 
