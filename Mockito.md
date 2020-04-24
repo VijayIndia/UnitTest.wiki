@@ -107,6 +107,14 @@ There are 3 Steps for Capturing the value of an Argument.It varies when its exec
 |@InjectMock|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Mock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoService todoServiceMock;<br>&nbsp;&nbsp;&nbsp;&nbsp;**@InjectMock**<br>&nbsp;&nbsp;&nbsp;&nbsp;TodoBusinessImpl todoBusImpl;<br>}|TodoService todoServiceMock=mock(TodoService.class);<br>TodoBusinessImpl todoBusImpl=new TodoBusinessImpl **(todoServiceMock)** ;|
 |@Captor|import org.mock.Mock;<br>**@RunWith(MockitoJunitRunner.class)**<br>public class MockitoTest{<br>&nbsp;&nbsp;&nbsp;&nbsp;**@Captor**<br>&nbsp;&nbsp; ArgumentCaptor\<String\> strArg;<br>}|ArgumentCaptor\<String\> stringArgumentCaptor=ArgumentCaptor.forClass(String.class); ||
 
+**Argument Matchers:**<br>
+
+|Arguments|Example|Explanation|
+|---|----|------------|
+|argThat(lambda)|**argThat**(argument->argument.equals(42))|Pass Executable Parameter|
+|isNull()|<br>when(obj.method(**isNull()**))<br>.thenThrow(IllegalArgumentException.class);<br><br>obj.hasBookWithId(null);|Check whether null parameter is passed|
+|Custom Arguments|public static class MyArgument implements ArgumentMatcher\<Integer\>{<br>&nbsp;&nbsp;&nbsp;&nbsp;@Override<br>&nbsp;&nbsp;&nbsp;&nbsp;public boolean matches(Integer argument){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return argument!=null && argument>0;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}||
+
 
 **Best Practices:**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)F.I.R.S.T Principle -**F**ast **I**ndependent **R**epeatable **S**elfValidating **T**imely<br>
