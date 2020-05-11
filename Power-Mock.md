@@ -1,5 +1,5 @@
 We would know the following features
-
+1)Junit5 Support
 1)Different Kinds of Mocking <br>
 2)Mocking with & without Annotation<br>
 3)Mocking an Instance Method<br>
@@ -13,6 +13,8 @@ We would know the following features
 5)Suppressing a Constructor Method<br>
 6)Suppressing a Static Block<br>
 
+**Junit5 Support:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PowerMock doesn't support Junit5 as on 11 May 2020(https://github.com/powermock/powermock/issues/929)<br>
 **Different Kinds of Mocking:**<br>
              `Engine engineMock=PowerMockito.mock(Engine.class);// Whole Class is mocked `<br>
              `Car car=PowerMockito.spy(new Car());// Partial Class is mocked `
