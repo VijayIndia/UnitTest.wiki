@@ -5,7 +5,8 @@ iii)[Annotations](#annotations_used)<br>
 iv)[Asserts](#assertion)<br>
 v)[Junit4 Vs Junit5](#junit-4_Vs_junit-5)<br>
 vi)[Best Practices](#Best_Practices)<br>
-vii)[References](#reference_articles)<br>
+vii)[Advantages Vs DisAdvantages of Junit](#Advantages_Vs_Disadvantages_of_Junit)<br>
+viii)[References](#reference_articles)<br>
                                              
 
 ### Uses_of_Unit_Test:<br>
@@ -102,6 +103,17 @@ ii)It requires the following jars<br>
 i)Each Unit Test should be readable within 30 seconds<br>
 ii)Should Fail only when there is a bug in Code<br>
  
+### Advantages_Vs_Disadvantages_of_Junit:<br>
+**Working Scenarios:**<br>
+i)Able to test Static & Instance methods<br>
+ii)Able to test the methods by passing parameters and receive return values as a primitive types & object<br>
+iii)Logging inside the testing method will be still be logging succesfully<br>
+
+**Scenarios which won't work:**<br>
+i)When the testing method is calling Dependency injected objects, the dependency injected object will be null<br>
+ii)DB Invocation or External API's can't be invoked for testing purpose as webServer or entire application won't be running while testing unit test cases<br>
+iii)For Annotated class, Junit TestCase isn't working as like plain java class<br>
+
 ### Reference_Articles:
 http://xunitpatterns.com/
       
