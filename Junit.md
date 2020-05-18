@@ -98,6 +98,7 @@ ii)It requires the following jars<br>
 |'public' access -Not Mandatory|'public' -required|
 |assertThrows(Exception.class,executable)|@Test(expected=Exception.class)|
 |assertTimeout(Duration.ofMillis(),executable)|@Test(timeout=1)|
+|It supports Java8 features such as Lambda,Streams|--|
 
 ### Best_Practices:<br>
 i)Each Unit Test should be readable within 30 seconds<br>
