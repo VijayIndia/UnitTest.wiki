@@ -106,5 +106,32 @@ We would know the following features
 **Step 1:** @RunWith(PowerMockRunner.class)<br>
 **Step 2:** @SuppressStaticInitializationFor("com.example.training.Vehicle");
 
+Mocking a static Method Steps(latest):
 
-                  
+**Step 1:** Add the Following jars<br>
+
+   org.mockito:mockito-core:3.3.0<br>
+   org.powermock.powermock-core:2.0.0<br>
+   org.powermock:powermock-api-mockito2:2.0.0<br>
+   org.powermock:powermock-module-junit4:2.0.0<br>
+   org.powermock:powermock-module-junit4-rule:2.0.0<br>
+
+**Step 2:**
+        Add @RunWith(PowerMockRunner.class)<br>
+        Add @PrepareForTest(StaticClass.class)<br>
+
+Ex:<br>
+    @RunWith(PowerMockRunner.class)<br>
+    @PrepareForTest(StaticClass.class)<br> 
+    public class TestClass <br>       
+
+
+Step 3:<br>
+Inside testMethod<br>
+       @Test<br>
+       public void testMethod()<br>
+        {<br>
+           PowerMockito.mockStatic(StaticClass.class);//Class which contains static method<br>
+           PowerMockito.when(StaticClass.staticMethod()).thenReturn(mockValue);<br>
+        }<br>
+  
