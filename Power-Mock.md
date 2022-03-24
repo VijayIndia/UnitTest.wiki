@@ -79,16 +79,11 @@ We would know the following features
 
 **Step 1:** Add the Following jars
 
-         `<dependency>`
-                 `<groupId>org.easymock</groupId>`
-                 `<artifactId>easymock</artifactId>`
-                 `<version>3.5.1</version>`
-         `</dependency>`
-         `<dependency>`
-                 `<groupId>org.powermock</groupId>`
-                 `<artifactId>powermock-api-easymock</artifactId>`
-                 `<version>1.7.3</version>`
-         `</dependency>`
+   org.mockito:mockito-core:3.3.0
+   org.powermock.powermock-core:2.0.0
+   org.powermock:powermock-api-mockito2:2.0.0
+   org.powermock:powermock-module-junit4:2.0.0
+   org.powermock:powermock-module-junit4-rule:2.0.0
 
 **Step 2:** @PrepareForTest(Car.class)<br>
 **Step 3:** Mock the Engine class<br>
