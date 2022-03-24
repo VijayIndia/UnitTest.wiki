@@ -77,13 +77,13 @@ We would know the following features
               }
 **Mock a Variable in a Scope(inside a Method):**
 
-**Step 1:** Add the Following jars
+**Step 1:** Add the Following jars<br>
 
-   org.mockito:mockito-core:3.3.0
-   org.powermock.powermock-core:2.0.0
-   org.powermock:powermock-api-mockito2:2.0.0
-   org.powermock:powermock-module-junit4:2.0.0
-   org.powermock:powermock-module-junit4-rule:2.0.0
+   org.mockito:mockito-core:3.3.0<br>
+   org.powermock.powermock-core:2.0.0<br>
+   org.powermock:powermock-api-mockito2:2.0.0<br>
+   org.powermock:powermock-module-junit4:2.0.0<br>
+   org.powermock:powermock-module-junit4-rule:2.0.0<br>
 
 **Step 2:** @PrepareForTest(Car.class)<br>
 **Step 3:** Mock the Engine class<br>
